@@ -611,6 +611,7 @@
                     "VAT": "3.63",
                     "total": "3.63",
                     "sent": true,
+                    "paid": true,
                     "status": "sent",
                     "additionalProperty": "anything"
                   }
@@ -1304,6 +1305,7 @@
                     "VAT": "3.63",
                     "total": "3.63",
                     "sent": true,
+                    "paid": true,
                     "status": "sent",
                     "additionalProperty": "anything"
                   }
@@ -1432,6 +1434,66 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/InvoiceResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Mark an invoice as paid or unpaid",
+        "description": "Updates the invoice's paid state for display in the UI.",
+        "operationId": "setInvoicePaidStatusWithPost",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InvoiceId"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/InvoicePaidBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/InvoiceResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Mark an invoice as paid or unpaid",
+        "description": "Updates the invoice's paid state for display in the UI.",
+        "operationId": "setInvoicePaidStatusWithPut",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InvoiceId"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/InvoicePaidBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/InvoiceResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -1825,6 +1887,7 @@
                     "VAT": "3.63",
                     "total": "3.63",
                     "sent": true,
+                    "paid": true,
                     "status": "sent",
                     "additionalProperty": "anything"
                   }
@@ -2321,6 +2384,19 @@
             }
           }
         }
+      },
+      "InvoicePaidBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/InvoicePaidUpdate"
+            },
+            "example": {
+              "paid": true
+            }
+          }
+        }
       }
     },
     "responses": {
@@ -2447,6 +2523,7 @@
               "VAT": "3.63",
               "total": "3.63",
               "sent": true,
+              "paid": true,
               "status": "sent",
               "additionalProperty": "anything"
             }
@@ -3285,6 +3362,20 @@
         },
         "additionalProperties": true
       },
+      "InvoicePaidUpdate": {
+        "type": "object",
+        "required": [
+          "paid"
+        ],
+        "properties": {
+          "paid": {
+            "type": "boolean",
+            "description": "Whether the invoice is marked as paid in the UI",
+            "example": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Invoice": {
         "type": "object",
         "description": "Full sales invoice as returned by the API. The data store is NoSQL, so extra fields may be present (see `additionalProperty` in the example).",
@@ -3351,6 +3442,11 @@
           },
           "sent": {
             "type": "boolean",
+            "example": true
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Whether the invoice is marked as paid in the UI",
             "example": true
           },
           "status": {
@@ -3430,6 +3526,7 @@
           "VAT": "3.63",
           "total": "3.63",
           "sent": true,
+          "paid": true,
           "status": "sent",
           "additionalProperty": "anything"
         }
