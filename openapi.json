@@ -1442,6 +1442,39 @@
         }
       }
     },
+    "/api/sell/{sellId}/credit": {
+      "post": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Create a credit invoice",
+        "description": "Creates a credit invoice from the current invoice. No request payload is required.",
+        "operationId": "createCreditInvoice",
+        "parameters": [
+          {
+            "name": "sellId",
+            "in": "path",
+            "required": true,
+            "description": "Internal id of the invoice to credit",
+            "schema": {
+              "type": "string",
+              "example": "68b544f233f9e94dcfc24dd3"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/InvoiceResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
     "/api/sell/{id}/print": {
       "post": {
         "tags": [
