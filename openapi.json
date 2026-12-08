@@ -1447,16 +1447,16 @@
         "tags": [
           "Invoice"
         ],
-        "summary": "Mark an invoice as paid or unpaid",
-        "description": "Updates the invoice's paid state for display in the UI.",
-        "operationId": "setInvoicePaidStatusWithPost",
+        "summary": "Update one invoice",
+        "description": "Updates the supplied invoice fields. The optional `paid` field controls whether the invoice is shown as paid in the UI.",
+        "operationId": "updateInvoiceWithPost",
         "parameters": [
           {
             "$ref": "#/components/parameters/InvoiceId"
           }
         ],
         "requestBody": {
-          "$ref": "#/components/requestBodies/InvoicePaidBody"
+          "$ref": "#/components/requestBodies/UpdateInvoiceBody"
         },
         "responses": {
           "200": {
@@ -1477,16 +1477,16 @@
         "tags": [
           "Invoice"
         ],
-        "summary": "Mark an invoice as paid or unpaid",
-        "description": "Updates the invoice's paid state for display in the UI.",
-        "operationId": "setInvoicePaidStatusWithPut",
+        "summary": "Update one invoice",
+        "description": "Updates the supplied invoice fields. The optional `paid` field controls whether the invoice is shown as paid in the UI.",
+        "operationId": "updateInvoice",
         "parameters": [
           {
             "$ref": "#/components/parameters/InvoiceId"
           }
         ],
         "requestBody": {
-          "$ref": "#/components/requestBodies/InvoicePaidBody"
+          "$ref": "#/components/requestBodies/UpdateInvoiceBody"
         },
         "responses": {
           "200": {
@@ -2380,20 +2380,18 @@
                   "product": "hammer",
                   "amount": "2"
                 }
-              ]
+              ],
+              "paid": false
             }
           }
         }
       },
-      "InvoicePaidBody": {
+      "UpdateInvoiceBody": {
         "required": true,
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/InvoicePaidUpdate"
-            },
-            "example": {
-              "paid": true
+              "$ref": "#/components/schemas/Invoice"
             }
           }
         }
@@ -3358,23 +3356,14 @@
             "items": {
               "$ref": "#/components/schemas/InvoiceLineInput"
             }
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Whether the invoice should be marked as paid in the UI",
+            "example": false
           }
         },
         "additionalProperties": true
-      },
-      "InvoicePaidUpdate": {
-        "type": "object",
-        "required": [
-          "paid"
-        ],
-        "properties": {
-          "paid": {
-            "type": "boolean",
-            "description": "Whether the invoice is marked as paid in the UI",
-            "example": true
-          }
-        },
-        "additionalProperties": false
       },
       "Invoice": {
         "type": "object",
